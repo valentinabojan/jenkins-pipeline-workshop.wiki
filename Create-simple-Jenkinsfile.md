@@ -34,6 +34,13 @@ Commit and push your `Jenkinsfile` and trigger a new build. You will now see a g
 
 Your build should have only 2 steps for now, and should be green when completed.
 
+![First green build](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/create-simple-jenkinsfile/first-green-build.png)
+
+Have a quick look in the `Console output` for your last green build and notice the output of each of the 2 steps.
+
+![Console output](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/create-simple-jenkinsfile/console-output.png)
+
+
 
 
 
