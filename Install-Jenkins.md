@@ -1,5 +1,3 @@
-# Have a Jenkins server
-
 We can easily have a containerized Jenkins using the following steps:
 
 **1. Get the latest jenkins docker image** (see docs [here](https://hub.docker.com/r/jenkins/jenkins))
