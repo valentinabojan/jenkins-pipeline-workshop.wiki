@@ -1,2 +1,2 @@
 # Table of Contents  
-* [Install Jenkins](#Install-Jenkins)
+* [Install Jenkins](/Install-Jenkins)
