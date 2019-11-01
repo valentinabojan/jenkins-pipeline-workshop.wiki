@@ -29,13 +29,13 @@ $ cat <absolute_path_to_jenkins_home_directory)/secrets/initialAdminPassword
 ```
 
 Put the password here:
-![Unlock Jenkins](images/installation/unlock-jenkins.png)
+![Unlock Jenkins](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/installation/unlock-jenkins.png)
 
 **5b. Select plugins to install**
 
 Click `Select plugins to install`.
 
-![Select plugins to install](images/installation/select-plugins-to-install.png)
+![Select plugins to install](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/installation/select-plugins-to-install.png)
 
 Select the following plugins to install:
 * Folders
@@ -49,22 +49,22 @@ Select the following plugins to install:
 * Pipeline: Stage View
 * Git
 
-![Plugins installation](images/installation/plugins-installation.png)
+![Plugins installation](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/installation/plugins-installation.png)
 
 **5c. Create first admin user**
 
 Choose a _new password_ and set an _email address_ for your admin user. Click `Save and Continue`.
 
-![Create first admin user](images/installation/create-first-admin-user.png)
+![Create first admin user](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/installation/create-first-admin-user.png)
 
 **5d. Skip the instance configuration (for now)**
 
 Click `Save and Finish`.
 
-![Instance configuration](images/installation/instance-configuration.png)
+![Instance configuration](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/installation/instance-configuration.png)
 
 **5e. Start using Jenkins**
 
 You are good to go! 🍻
 
-![Welcome to Jenkins](images/installation/welcome-to-jenkins.png)
+![Welcome to Jenkins](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/installation/welcome-to-jenkins.png)
