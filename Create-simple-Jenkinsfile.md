@@ -30,6 +30,17 @@ Inside the `pipeline` block we can use different `Sections` and `Directives`.
 `steps` section has the the actual logic that will be executed. In the example above, we added 2 commands that will print out to standard output. As you can see, we can use the `sh` or directly the `echo` Jenkins steps.
 
 
+Commit and push your `Jenkinsfile` and trigger a new build. You will now see a graphic representation of your build pipeline, with a square for each of the steps you defined. You can see there is also a `Declarative: Checkout SCM` step that was defined by default and it corresponds to the checkout of the project containing the `Jenkinsfile`.
+
+Your build should have only 2 steps for now, and should be green when completed.
+
+
+
+
+
+
+
+
 
 
 
