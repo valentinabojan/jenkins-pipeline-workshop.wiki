@@ -1,1 +1,2 @@
-Welcome to the jenkins-pipeline-workshop wiki!
+# Table of Contents  
+* [Install Jenkins](#Install-Jenkins)
