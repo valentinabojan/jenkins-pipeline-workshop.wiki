@@ -30,6 +30,7 @@ As you can see in the Console output, something went wrong and it was because Je
 * you will find 1 result: `Pipeline Maven Integration`
 * select this plugin
 * click `Download now and install after restart`
+* click `Restart Jenkins when installation is complete and no jobs are running`
 
 ![Console output after first Build stage execution](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/create-pipeline-for-app/install-maven-plugin.png)
 
