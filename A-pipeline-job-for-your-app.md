@@ -11,7 +11,7 @@ Add the following stage in the `Jenkinsfile` and don't forget to commit your lat
 ```
 stage('Build') {
     steps {
-        withMaven(mavenSettingsConfig: 'maven-settings.xml') {
+        withMaven(maven: 'maven-installation', mavenSettingsConfig: 'maven-settings.xml') {
             sh 'mvn -DskipTests clean package'
         }
     }
