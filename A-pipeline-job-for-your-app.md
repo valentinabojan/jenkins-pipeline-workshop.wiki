@@ -61,6 +61,26 @@ stage('Test') {
     }
 }
 ```
+## Define environment variables
 
+You can notice that you duplicated some strings here and there in your `Jenkinsfile`. Wouldn't be a good idea to extract `maven-installation` and `maven-settings.xml` into some variables?
 
+Use the `environment` directive to define 2 new environment variables: 
 
+```
+environment {
+    MAVEN_INTALLATION = 'maven-installation'
+    MAVEN_SETTINGS_CONFIG = 'maven-settings.xml'
+}
+```
+Then, you can replace
+
+```
+withMaven(maven: 'maven-installation', mavenSettingsConfig: 'maven-settings.xml') {
+```
+
+with
+
+```
+withMaven(maven: MAVEN_INTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG) {
+```
