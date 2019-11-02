@@ -48,7 +48,19 @@ You'll need to specify a Maven `settings.xml` file, too:
 
 Let's trigger another build.
 
+## Test your application
 
+Add the following stage in the `Jenkinsfile` and don't forget to commit your latest changes:
+
+```
+stage('Test') {
+    steps {
+        withMaven(maven: 'maven-installation', mavenSettingsConfig: 'maven-settings.xml') {
+            sh 'mvn test'
+        }
+    }
+}
+```
 
 
 
