@@ -8,7 +8,7 @@ To keep things organised and clean, you will create a separate stage for every f
 
 Add the following stage in the `Jenkinsfile` and don't forget to commit your latest changes:
 
-```
+```gradle
 stage('Build') {
     steps {
         withMaven(maven: 'maven-installation', mavenSettingsConfig: 'maven-settings.xml') {
@@ -52,7 +52,7 @@ Let's trigger another build.
 
 Add the following stage in the `Jenkinsfile` and don't forget to commit your latest changes:
 
-```
+```gradle
 stage('Test') {
     steps {
         withMaven(maven: 'maven-installation', mavenSettingsConfig: 'maven-settings.xml') {
@@ -67,7 +67,7 @@ You can notice that you duplicated some strings here and there in your `Jenkinsf
 
 Use the `environment` directive to define 2 new environment variables: 
 
-```
+```gradle
 environment {
     MAVEN_INSTALLATION = 'maven-installation'
     MAVEN_SETTINGS_CONFIG = 'maven-settings.xml'
@@ -75,13 +75,13 @@ environment {
 ```
 Then, you can replace
 
-```
+```gradle
 withMaven(maven: 'maven-installation', mavenSettingsConfig: 'maven-settings.xml') {
 ```
 
 with
 
-```
+```gradle
 withMaven(maven: MAVEN_INSTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG) {
 ```
 
@@ -89,7 +89,7 @@ withMaven(maven: MAVEN_INSTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG)
 
 Your `Jenkinsfile` should now look like this:
 
-```
+```gradle
 pipeline {
     agent any
 
