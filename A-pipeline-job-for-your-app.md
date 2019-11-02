@@ -69,7 +69,7 @@ Use the `environment` directive to define 2 new environment variables:
 
 ```
 environment {
-    MAVEN_INTALLATION = 'maven-installation'
+    MAVEN_INSTALLATION = 'maven-installation'
     MAVEN_SETTINGS_CONFIG = 'maven-settings.xml'
 }
 ```
@@ -82,5 +82,38 @@ withMaven(maven: 'maven-installation', mavenSettingsConfig: 'maven-settings.xml'
 with
 
 ```
-withMaven(maven: MAVEN_INTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG) {
+withMaven(maven: MAVEN_INSTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG) {
+```
+
+## Jenkinsfile preview
+
+Your `Jenkinsfile` should now look like this:
+
+```
+pipeline {
+    agent any
+
+    environment {
+        MAVEN_INSTALLATION = 'maven-installation'
+        MAVEN_SETTINGS_CONFIG = 'maven-settings.xml'
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                withMaven(maven: MAVEN_INSTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG) {
+                    sh 'mvn -DskipTests clean package'
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                withMaven(maven: MAVEN_INSTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG) {
+                    sh 'mvn test'
+                }
+            }
+        }
+    }
+}
 ```
