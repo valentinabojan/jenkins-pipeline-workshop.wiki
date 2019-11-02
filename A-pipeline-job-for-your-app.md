@@ -11,7 +11,9 @@ Add the following stage in the `Jenkinsfile` and don't forget to commit your lat
 ```
 stage('Build') {
     steps {
-        sh 'mvn -DskipTests clean package'
+        withMaven(mavenSettingsConfig: 'maven-settings.xml') {
+            sh 'mvn -DskipTests clean package'
+        }
     }
 }
 ```
@@ -28,11 +30,21 @@ For it to work, you'll need to add a new Maven installation:
 * go to `Jenkins -> Manage Jenkins -> Global Tool Configuration`
 * go to `maven` section
 * click `Add Maven`
-* give a name for the installation (e.g. `maven`)
+* give a name for the installation (e.g. `maven-installation`)
 * keep all the other default values
 * `Save` the configuration
 
+![Add Maven installation](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/create-pipeline-for-app/add-maven-installation.png)
 
+You'll need to specify a Maven `settings.xml` file, too:
+* go to `Jenkins -> Manage Jenkins -> Managed files`
+* `Add a new Config`
+* select `Global Maven settings.xml`
+* give it a name in the `ID` field (e.g. `maven-settings.xml`)
+* keep all the default values
+* `Save`
+
+![Add Maven Settings file](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/create-pipeline-for-app/add-maven-settings-file.png)
 
 Let's trigger another build.
 
