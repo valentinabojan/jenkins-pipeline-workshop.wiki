@@ -6,7 +6,7 @@ To keep things organised and clean, you will create a separate stage for every f
 
 ## Build your application
 
-Add the following stage in the `Jenkinsfile`:
+Add the following stage in the `Jenkinsfile` and don't forget to commit your latest changes:
 
 ```
 stage('Build') {
@@ -17,3 +17,15 @@ stage('Build') {
 ```
 
 This will build the application, but will skip the tests execution.
+
+Let's trigger a build of your Jenkins job and see what happens.
+
+![Console output after first Build stage execution](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/create-pipeline-for-app/console-output-after-build-stage-mvn-error.png)
+
+
+
+
+
+
+
+
