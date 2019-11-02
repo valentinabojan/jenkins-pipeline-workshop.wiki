@@ -22,7 +22,15 @@ Let's trigger a build of your Jenkins job and see what happens.
 
 ![Console output after first Build stage execution](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/create-pipeline-for-app/console-output-after-build-stage-mvn-error.png)
 
-As you can see in the Console output, something went wrong and it was because Jenkins doesn't know about maven. To fix this, you'll have to install the `Pipeline Maven Integration` Jenkins plugin. See [here](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Install-a-Jenkins-plugin) how to achieve this.
+As you can see in the Console output, something went wrong and it was because Jenkins doesn't know about maven. To fix this, you'll have to install maven:
+* go to `Jenkins -> Manage Jenkins -> Global Tool Configuration`
+* go to `maven` section
+* click `Add Maven`
+* give a name for the installation (e.g. `maven`)
+* keep all the other default values
+* `Save` the configuration
+
+Let's trigger another build.
 
 
 
