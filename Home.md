@@ -6,4 +6,4 @@
 
 * [Create your first Jenkins pipeline job](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Your-first-pipeline-job)
 
-* [Create your first simple Jenkinsfile](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Your-first-Jenkinsfile)
+* [Create your first Jenkinsfile](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Your-first-Jenkinsfile)
