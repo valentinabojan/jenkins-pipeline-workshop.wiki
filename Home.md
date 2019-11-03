@@ -9,3 +9,5 @@
 * [Create your first Jenkinsfile](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Your-first-Jenkinsfile)
 
 * [Configure a pipeline job for a Java-Maven application](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/A-pipeline-job-for-your-app)
+
+* [Deploy your application using an interactive step](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Wait-for-interactive-input)
