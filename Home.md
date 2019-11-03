@@ -7,3 +7,5 @@
 * [Create your first Jenkins pipeline job](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Your-first-pipeline-job)
 
 * [Create your first Jenkinsfile](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Your-first-Jenkinsfile)
+
+* [Configure a pipeline job for a Java-Maven application](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/A-pipeline-job-for-your-app)
