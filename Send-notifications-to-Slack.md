@@ -6,3 +6,7 @@ Before start using the plugin, we need to do some configurations. First, we need
 
 You'll have to use the previous webhook URL when configuring the `Slack Notification` plugin. From security point of view, it's not a good idea to specify the webhook URL as clear text. The recommended approach is to use store the webhook URL using the `Jenkins credentials` and refer to that credential when configuring the plugin.
 
+[Here](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Credentials) you can find how to create `Jenkins credentials`.
+
+
+
