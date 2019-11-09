@@ -11,7 +11,18 @@ Before start using the plugin, we need to do some Slack configurations:
 - choose the newly created channel and click `Add Jenkins CI integration`
 - copy the generated token
 
-You'll have to use the generated token when configuring the `Slack Notification` plugin. From security point of view, it's not a good idea to specify the token as clear text. The recommended approach is to use store it using the `Jenkins credentials` and refer to that credential when configuring the plugin.[Here](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Credentials) you can find how to create `Jenkins credentials`.
+You'll have to use the generated token when configuring the `Slack Notification` plugin. From security point of view, it's not a good idea to specify the token as clear text. The recommended approach is to use store it using the `Jenkins credentials` and refer to that credential when configuring the plugin. [Here](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Credentials) you can find how to create `Jenkins credentials`.
+
+Let's configure the `Slack notification` plugin:
+- go to `Jenkins` -> `Manage Jenkins` -> `Configure System`
+- go to  -> `Slack` section
+- complete your Slack workspace
+- select the previously created `Slack integration` credential
+- test the connection
+- if success, save the configuration
+
+![Configure Slack Plugin](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/slack/configure-slack-plugin.png)
+
 
 
 
