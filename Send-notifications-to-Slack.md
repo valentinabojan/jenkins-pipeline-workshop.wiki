@@ -2,11 +2,18 @@ A good practice in DevOps is to integrate your tools with each other. In our cas
 
 [Slack Notification](https://plugins.jenkins.io/slack) is the plugin you'll have to install. [Here](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Install-a-Jenkins-plugin) you can find the steps to install a Jenkins plugin.
 
-Before start using the plugin, we need to do some configurations. First, we need to create an `Incoming WebHook` on Slack and specify the channel where Jenkins will send notifications. You can have a dedicated channel only for these notifications. After creating the `Incoming WebHook`, you'll get a webhook URL. Save it for now.
+Before start using the plugin, we need to do some Slack configurations:
+- create a Slack channel (eg. jenkins-pipeline-workshop)
+- go to `Customize Slack`
+- go to `Configure Apps` -> `Apps`
+- select `Jenkins CI` app
+- click `Add to Slack`
+- choose the newly created channel and click `Add Jenkins CI integration`
+- copy the generated token
 
-You'll have to use the previous webhook URL when configuring the `Slack Notification` plugin. From security point of view, it's not a good idea to specify the webhook URL as clear text. The recommended approach is to use store the webhook URL using the `Jenkins credentials` and refer to that credential when configuring the plugin.
+You'll have to use the generated token when configuring the `Slack Notification` plugin. From security point of view, it's not a good idea to specify the token as clear text. The recommended approach is to use store it using the `Jenkins credentials` and refer to that credential when configuring the plugin.[Here](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Credentials) you can find how to create `Jenkins credentials`.
 
-[Here](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Credentials) you can find how to create `Jenkins credentials`.
+
 
 
 
