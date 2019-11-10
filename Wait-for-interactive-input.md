@@ -6,8 +6,10 @@ Below there is an example of a stage containing an interactive step. It accepts 
 
 ```groovy
 stage('Deploy') {
+    input{
+        message 'Do you want to deploy?'
+    }
     steps {
-        input(message: 'Do you want to deploy?')
         echo 'Deploying application...'
     }
 }
