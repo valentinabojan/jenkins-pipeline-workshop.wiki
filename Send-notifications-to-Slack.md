@@ -170,3 +170,7 @@ If everything went well and the build ended successfully, the generated notifica
 If you have at least 1 test failing, the generated notifications will look like this:
 
 ![Notifications for red build](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/slack/notifications-for-red-build.png)
+
+## Final Jenkinsfile
+
+You can have a look [here](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/2fdd9d0c591fb48664d14d05fd1a8b3a9c3fa4bc/Jenkinsfile) to see the final form of the Jenkinsfile.
