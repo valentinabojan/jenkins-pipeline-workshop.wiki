@@ -80,10 +80,13 @@ Because `Deploy` is an interactive stage you would like to know who was that app
 The `Deploy` stage will look like this:
 ```groovy
 stage('Deploy') {
+    input{
+        message 'Do you want to deploy?'
+        submitterParameter 'responder'
+    }
     steps {
+        echo "Deploying application..."
         script {
-            responder = input(message: 'Do you want to deploy?', submitterParameter: 'submitter')
-            echo 'Deploying application...'
             statusComment = "[${env.JOB_NAME}] <${env.BUILD_URL}|#${env.BUILD_NUMBER}> ${env.STAGE_NAME} stage was approved by ${responder} for ${env.GIT_BRANCH}"
             slackSend color: '#0000ff', message: statusComment
         }
