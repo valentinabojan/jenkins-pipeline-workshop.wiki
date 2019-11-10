@@ -73,6 +73,8 @@ stage('Build') {
 
 You can use exactly the same `script` directive and it's content for the `Test` stage.
 
+## Send notifications to Slack from an interactive stage
+
 Because `Deploy` is an interactive stage you would like to know who was that approved or not the stage. To do this, you'll define a Groovy function in your `Jenkinsfile`. Pay attention to put your new function outside the `pipeline` definition.
 ```groovy
 String getBuildUser() {
@@ -93,10 +95,73 @@ stage('Deploy') {
     }
 }
 ```
- 
 
+## Send notifications to Slack when your build ends
 
+If you want to notify Slack when the build ended, you can rely on `post` section. It has blocks for all possible reasons why a build can end. For example, you can have the following clock next to all the defined stages in the Jenkins pipeline. Have a look [here](https://jenkins.io/doc/book/pipeline/syntax/#post) for more details.
+```groovy
+post {
+    success {
+        ...
+    }
+    failure {
+        ...
+    }
+    aborted {
+        ...
+    }
+    ...
+}
+```
 
+Let's suppose we want to send a notification when the build ended successfully. The syntax is pretty straight-forward based on what we know already:
+```groovy
+success {
+    script {
+        statusComment = "[${env.JOB_NAME}] <${env.BUILD_URL}|#${env.BUILD_NUMBER}> completed succesfully for ${env.GIT_BRANCH} :tada:"
+        slackSend color: 'good', message: statusComment
+    }
+}
+```
 
+If someone declines to proceed with the interactive `Deploy` stage, the build will be marked as aborted. To know who aborted it, you can use the previously define method to find it.
+
+```groovy
+aborted {
+    script {
+        statusComment = "[${env.JOB_NAME}] <${env.BUILD_URL}|#${env.BUILD_NUMBER}> for ${env.GIT_BRANCH} was aborted by ${getBuildUser()}"
+        slackSend message: statusComment
+    }
+}
+```
+
+The build can fail because of various reasons, but most probably it will fail because of some failing tests. In this case, it would be useful for the notification to contain how many tests failed ad made the build to fail as well. This information can be retrieved by defining a new Groovy function:
+```groovy
+String getTestResultsMessage() {
+    AbstractTestResultAction testResultAction = currentBuild.rawBuild.getAction(AbstractTestResultAction.class)
+    if (testResultAction != null) {
+        def total = testResultAction.totalCount
+        def failed = testResultAction.failCount
+        def skipped = testResultAction.skipCount
+        return "[${env.JOB_NAME}] <${env.BUILD_URL}|#${env.BUILD_NUMBER}> had test failures for ${env.GIT_BRANCH}.\n  Total: ${total}, Failed: ${failed}, Skipped: ${skipped}"
+    } else {
+        return "[${env.JOB_NAME}] <${env.BUILD_URL}|#${env.BUILD_NUMBER}> failed for ${env.GIT_BRANCH}"
+    }
+}
+```
+
+You can now use the result of this function in the snippet below:
+```groovy
+failure {
+    script {
+        statusComment = getTestResultsMessage()
+        slackSend color: 'danger', message: statusComment
+    }
+}
+```
+
+If everything went well and the build ended successfully, the generated notifications will look like this:
+
+If you have at least 1 test failing, the generated notifications will look like this:
 
 
