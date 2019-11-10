@@ -165,8 +165,8 @@ failure {
 
 If everything went well and the build ended successfully, the generated notifications will look like this:
 
-![Notifications for red build](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/slack/notifications-for-red-build.png)
+![Notifications for green build](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/slack/notifications-for-green-build.png)
 
 If you have at least 1 test failing, the generated notifications will look like this:
 
-![Notifications for green build](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/slack/notifications-for-green-build.png)
+![Notifications for red build](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/master/images/slack/notifications-for-red-build.png)
