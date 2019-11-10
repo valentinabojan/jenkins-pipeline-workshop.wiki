@@ -75,21 +75,16 @@ You can use exactly the same `script` directive and it's content for the `Test` 
 
 ## Send notifications to Slack from an interactive stage
 
-Because `Deploy` is an interactive stage you would like to know who was that approved or not the stage. To do this, you'll define a Groovy function in your `Jenkinsfile`. Pay attention to put your new function outside the `pipeline` definition.
-```groovy
-String getBuildUser() {
-    return currentBuild.rawBuild.getCause(Cause.UserIdCause).getUserId()
-}
-```
+Because `Deploy` is an interactive stage you would like to know who was that approved or not the stage. To do this, you'll have to change a bit the way you use the `input` step and specify a value for `submitterParameter`. This way after someone approves or declines the inout step, the submitter name will be filled into the specified value for `submitterParameter`.
 
-After that, you can complete the `Deploy` stage and bring it to the following state:
+The `Deploy` stage will look like this:
 ```groovy
 stage('Deploy') {
     steps {
-        input(message: 'Do you want to deploy?')
-        echo 'Deploying application...'
         script {
-            statusComment = "[${env.JOB_NAME}] <${env.BUILD_URL}|#${env.BUILD_NUMBER}> ${env.STAGE_NAME} was approved by ${getBuildUser()} for ${env.GIT_BRANCH}"
+            responder = input(message: 'Do you want to deploy?', submitterParameter: 'submitter')
+            echo 'Deploying application...'
+            statusComment = "[${env.JOB_NAME}] <${env.BUILD_URL}|#${env.BUILD_NUMBER}> ${env.STAGE_NAME} stage was approved by ${responder} for ${env.GIT_BRANCH}"
             slackSend color: '#0000ff', message: statusComment
         }
     }
@@ -124,7 +119,12 @@ success {
 }
 ```
 
-If someone declines to proceed with the interactive `Deploy` stage, the build will be marked as aborted. To know who aborted it, you can use the previously define method to find it.
+If someone declines to proceed with the interactive `Deploy` stage, the build will be marked as aborted. You would like to know who was that approved or not the stage. To do this, you'll define a Groovy function in your `Jenkinsfile`. Pay attention to put your new function outside the `pipeline` definition.
+```groovy
+String getBuildUser() {
+    return currentBuild.rawBuild.getCause(Cause.UserIdCause).getUserId()
+}
+```
 
 ```groovy
 aborted {
