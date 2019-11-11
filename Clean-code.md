@@ -51,4 +51,58 @@ void sendSlackNotificationForAbortedBuild() {
 }
 ```
 
+Now, just call the above extracted functions:
 
+```groovy
+pipeline {
+    agent any
+
+    environment {
+        MAVEN_INSTALLATION = 'maven-installation'
+        MAVEN_SETTINGS_CONFIG = 'maven-settings.xml'
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                withMaven(maven: MAVEN_INSTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG) {
+                    buildApplication()
+                }
+                sendSlackNotificationForRegularStage()
+            }
+        }
+
+        stage('Test') {
+            steps {
+                withMaven(maven: MAVEN_INSTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG) {
+                    runAllTests()
+                }
+                sendSlackNotificationForRegularStage()
+            }
+        }
+
+        stage('Deploy') {
+            input {
+                message 'Do you want to deploy?'
+                submitterParameter 'responder'
+            }
+            steps {
+                deployApplication()
+                sendSlackNotificationForApprovedStage(responder)
+            }
+        }
+    }
+
+    post {
+        success {
+            sendSlackNotificationForSuccessfulBuild()
+        }
+        failure {
+            sendSlackNotificationForFailedBuild()
+        }
+        aborted {
+            sendSlackNotificationForAbortedBuild()
+        }
+    }
+}
+```
