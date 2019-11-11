@@ -114,3 +114,23 @@ Notice how easily you can follow and understand what your pipeline does.
 
 ## Move extracted functions to dedicated groovy files
 
+But not only the pipeline should be short and simple, but also the Jenkinsfile should be kept as clean as possible. Currently it contains a bunch of functions we previously extracted. They are useful for the pipeline logic, but they can be grouped by functionality and moved into dedicated groovy files. Let's see how.
+
+You can start with the logic related to `Build`, `Test` and `Deploy` stages and create a `stages.groovy` file, next to the `Jennkisnfile`, as [here](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/f3037b35cd5ad554bec0c7b6ace3d540b6e1d6a7/stages.groovy).
+
+You can do the same withe the functions for Slack notifications and create a `slack-notifier.groovy` file with them, as [here](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/f3037b35cd5ad554bec0c7b6ace3d540b6e1d6a7/slack-notifier.groovy).
+
+You now can load the two files using the following new stage:
+
+```groovy
+stage('Init') {
+    steps {
+        script {
+            stagesLib = load "stages.groovy"
+            slackNotifier = load "slack-notifier.groovy"
+        }
+    }
+}
+```
+
+Finally, your Jenkinsfile will look like [this](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/f3037b35cd5ad554bec0c7b6ace3d540b6e1d6a7/Jenkinsfile).
