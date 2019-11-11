@@ -24,7 +24,7 @@ void deployApplication() {
 
 You can do the same with the logic that sends Slack notifications in different stages of the build:
 
-```
+```groovy
 void sendSlackNotificationForRegularStage() {
     statusComment = "[${env.JOB_NAME}] <${env.BUILD_URL}|#${env.BUILD_NUMBER}> ${env.STAGE_NAME} stage completed succesfully for ${env.GIT_BRANCH}"
     slackSend color: '#0000ff', message: statusComment
