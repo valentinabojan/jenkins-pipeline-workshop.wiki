@@ -133,4 +133,10 @@ stage('Init') {
 }
 ```
 
+To call a function defined in `stages.groovy`, use the defined variable as following:
+
+```groovy
+stagesLib.buildApplication()
+```
+
 Finally, your Jenkinsfile will look like [this](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/f3037b35cd5ad554bec0c7b6ace3d540b6e1d6a7/Jenkinsfile).
