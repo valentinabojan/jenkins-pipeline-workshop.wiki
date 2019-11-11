@@ -10,11 +10,15 @@ You can easily create 3 functions for the `Build`, `Test`, and `Deploy` stages a
 
 ```groovy
 void buildApplication() {
-    sh 'mvn -DskipTests clean package'
+    withMaven(maven: MAVEN_INSTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG) {
+        sh 'mvn -DskipTests clean package'
+    }
 }
 
 void runAllTests() {
-    sh 'mvn test'
+    withMaven(maven: MAVEN_INSTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG) {
+        sh 'mvn test'
+    }
 }
 
 void deployApplication() {
@@ -65,18 +69,14 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                withMaven(maven: MAVEN_INSTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG) {
-                    buildApplication()
-                }
+                buildApplication()
                 sendSlackNotificationForRegularStage()
             }
         }
 
         stage('Test') {
             steps {
-                withMaven(maven: MAVEN_INSTALLATION, mavenSettingsConfig: MAVEN_SETTINGS_CONFIG) {
-                    runAllTests()
-                }
+                runAllTests()
                 sendSlackNotificationForRegularStage()
             }
         }
