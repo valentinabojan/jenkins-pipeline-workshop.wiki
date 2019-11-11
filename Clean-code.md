@@ -4,6 +4,8 @@ Even if it's infrastructure code it should be treated as normal production code.
 
 This being said, we should apply all necessary practices to keep our Jenkinsfile as clean (simple and short) as possible.
 
+## Extract functions
+
 We already have 2 functions defined there. Let's start by extracting some more functions, each one of them corresponding to logic done inside the stages.
 
 You can easily create 3 functions for the `Build`, `Test`, and `Deploy` stages as following:
@@ -106,3 +108,7 @@ pipeline {
     }
 }
 ```
+
+Notice how easily you can follow and understand what your pipeline does.
+
+## Move extracted functions to dedicated groovy files 
