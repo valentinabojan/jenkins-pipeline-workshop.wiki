@@ -110,5 +110,7 @@ pipeline {
 ```
 
 Notice how easily you can follow and understand what your pipeline does.
+[Here](https://github.com/valentinabojan/jenkins-pipeline-workshop/blob/0e61b59f3dac66a0f08f9f5ce4fe5a6bb1b8fc3d/Jenkinsfile) you can find the complete Jenkinsfile after the above refactoring.
 
-## Move extracted functions to dedicated groovy files 
+## Move extracted functions to dedicated groovy files
+
