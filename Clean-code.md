@@ -8,16 +8,47 @@ We already have 2 functions defined there. Let's start by extracting some more f
 
 You can easily create 3 functions for the `Build`, `Test`, and `Deploy` stages as following:
 
-```
-buildApplication() {
+```groovy
+void buildApplication() {
     sh 'mvn -DskipTests clean package'
 }
 
-runAllTests() {
+void runAllTests() {
     sh 'mvn test'
 }
 
-deployApplication() {
+void deployApplication() {
     echo "Deploying application..."
 }
-``` 
+```
+
+You can do the same with the logic that sends Slack notifications in different stages of the build:
+
+```
+void sendSlackNotificationForRegularStage() {
+    statusComment = "[${env.JOB_NAME}] <${env.BUILD_URL}|#${env.BUILD_NUMBER}> ${env.STAGE_NAME} stage completed succesfully for ${env.GIT_BRANCH}"
+    slackSend color: '#0000ff', message: statusComment
+}
+
+void sendSlackNotificationForApprovedStage(String responder) {
+    statusComment = "[${env.JOB_NAME}] <${env.BUILD_URL}|#${env.BUILD_NUMBER}> ${env.STAGE_NAME} stage was approved by ${responder} for ${env.GIT_BRANCH}"
+    slackSend color: '#0000ff', message: statusComment
+}
+
+void sendSlackNotificationForSuccessfulBuild() {
+    statusComment = "[${env.JOB_NAME}] <${env.BUILD_URL}|#${env.BUILD_NUMBER}> completed succesfully for ${env.GIT_BRANCH} :tada:"
+    slackSend color: 'good', message: statusComment
+}
+
+void sendSlackNotificationForFailedBuild() {
+    statusComment = getTestResultsMessage()
+    slackSend color: 'danger', message: statusComment
+}
+
+void sendSlackNotificationForAbortedBuild() {
+    statusComment = "[${env.JOB_NAME}] <${env.BUILD_URL}|#${env.BUILD_NUMBER}> for ${env.GIT_BRANCH} was aborted by ${getBuildUser()}"
+    slackSend message: statusComment
+}
+```
+
+
