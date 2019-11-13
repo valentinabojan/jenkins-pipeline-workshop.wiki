@@ -13,3 +13,7 @@
 * [Deploy your application using an interactive step](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Wait-for-interactive-input)
 
 * [Send notifications to Slack](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Send-notifications-to-Slack)
+
+* [Clean code](https://github.com/valentinabojan/jenkins-pipeline-workshop/wiki/Clean-code)
+
+
